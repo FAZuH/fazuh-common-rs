@@ -17,3 +17,4 @@ jobs:
     uses: ./.github/workflows/_pr-checks.yml
     with:
       apt-deps: ''
+      verify-publish: true

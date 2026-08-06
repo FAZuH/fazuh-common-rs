@@ -8,6 +8,11 @@ on:
         required: false
         type: string
         default: ''
+      verify-publish:
+        description: 'Run cargo publish --dry-run to validate publishability'
+        required: false
+        type: boolean
+        default: false
 
 jobs:
   run:
@@ -34,6 +39,7 @@ jobs:
         uses: Swatinem/rust-cache@v2
         with:
           shared-key: "ci"
+          add-job-id-key: false
 
       - name: Install dependencies
         if: ${{ inputs.apt-deps != '' }}
@@ -46,4 +52,8 @@ jobs:
         run: cargo clippy --all-features --all-targets --no-deps -- -D warnings
 
       - name: Run Tests
-        run: cargo test --all-features --no-fail-fast
+        run: cargo test --workspace --all-features --no-fail-fast
+
+      - name: Verify Package (dry-run)
+        if: ${{ inputs.verify-publish }}
+        run: cargo publish --dry-run --allow-dirty
