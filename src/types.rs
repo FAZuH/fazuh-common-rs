@@ -157,10 +157,7 @@ mod tests {
     use super::*;
 
     fn assert_f64_eq(a: f64, b: f64) {
-        assert!(
-            (a - b).abs() < f64::EPSILON,
-            "left {a} != right {b}"
-        );
+        assert!((a - b).abs() < f64::EPSILON, "left {a} != right {b}");
     }
 
     #[test]
@@ -325,11 +322,7 @@ mod tests {
 
     #[test]
     fn sum_percents() {
-        let values = [
-            Percent::new(0.1),
-            Percent::new(0.2),
-            Percent::new(0.3),
-        ];
+        let values = [Percent::new(0.1), Percent::new(0.2), Percent::new(0.3)];
         let total: Percent = values.into_iter().sum();
         assert_f64_eq(total.value(), 0.6);
     }
